@@ -51,7 +51,7 @@ Run the website on localhost and verify the desktop and mobile layouts.
       <a class="navbar-brand fw-semibold" href="#home"><i class="bi bi-calendar3 me-2" aria-hidden="true"></i>CAMU Schedule</a>
       <div class="d-flex align-items-center gap-2 order-lg-3">
         <a class="d-flex align-items-center gap-2 text-white text-decoration-none" href="#profile" aria-label="View TARUN K's profile">
-          <span class="rounded-circle bg-white text-primary d-inline-flex align-items-center justify-content-center p-2" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+          <img src="assets/images/profile.jpeg" alt="" width="32" height="32" class="rounded-circle object-fit-cover">
           <span class="small fw-medium d-none d-md-inline">TARUN K</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,9 +79,7 @@ Run the website on localhost and verify the desktop and mobile layouts.
       <div class="card-body p-4">
         <div class="row align-items-center g-4">
           <div class="col-auto">
-            <span class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center p-4" role="img" aria-label="Profile photograph unavailable">
-              <i class="bi bi-person-fill display-5" aria-hidden="true"></i>
-            </span>
+            <img src="assets/images/profile.jpeg" alt="TARUN K profile photograph" width="88" height="88" class="rounded-circle object-fit-cover">
           </div>
           <div class="col">
             <p class="small text-secondary text-uppercase fw-semibold mb-1">Student profile</p>
@@ -152,35 +150,35 @@ const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 
 const timetable = {
   Monday: [
-    { time: "8:00–10:00", subject: "Python", venue: "Venue not provided" },
-    { time: "10:00–12:00", subject: "Web Dev", venue: "Venue not provided" },
+    { time: "8:00–10:00", subject: "Python", venue: "" },
+    { time: "10:00–12:00", subject: "Web Dev", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
     { time: "1:00–3:00", subject: "", venue: "" },
     { time: "3:00–5:00", subject: "", venue: "" }
   ],
   Tuesday: [
-    { time: "8:00–10:00", subject: "Python", venue: "Venue not provided" },
-    { time: "10:00–12:00", subject: "Comp Arch", venue: "Venue not provided" },
+    { time: "8:00–10:00", subject: "Python", venue: "" },
+    { time: "10:00–12:00", subject: "Comp Arch", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
-    { time: "1:00–3:00", subject: "Calculus", venue: "Venue not provided" },
+    { time: "1:00–3:00", subject: "Calculus", venue: "" },
     { time: "3:00–5:00", subject: "", venue: "" }
   ],
   Wednesday: [
-    { time: "8:00–10:00", subject: "Python", venue: "Venue not provided" },
+    { time: "8:00–10:00", subject: "Python", venue: "" },
     { time: "10:00–12:00", subject: "", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
     { time: "1:00–3:00", subject: "", venue: "" },
-    { time: "3:00–5:00", subject: "EDM", venue: "Venue not provided" }
+    { time: "3:00–5:00", subject: "EDM", venue: "" }
   ],
   Thursday: [
-    { time: "8:00–10:00", subject: "Comp Arch", venue: "Venue not provided" },
-    { time: "10:00–12:00", subject: "Statistics", venue: "Venue not provided" },
+    { time: "8:00–10:00", subject: "Comp Arch", venue: "" },
+    { time: "10:00–12:00", subject: "Statistics", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
-    { time: "1:00–3:00", subject: "EDM", venue: "Venue not provided" },
-    { time: "3:00–5:00", subject: "Web Dev", venue: "Venue not provided" }
+    { time: "1:00–3:00", subject: "EDM", venue: "" },
+    { time: "3:00–5:00", subject: "Web Dev", venue: "" }
   ],
   Friday: [
-    { time: "8:00–10:00", subject: "Statistics", venue: "Venue not provided" },
+    { time: "8:00–10:00", subject: "Statistics", venue: "" },
     { time: "10:00–12:00", subject: "", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
     { time: "1:00–3:00", subject: "", venue: "" },
@@ -188,10 +186,10 @@ const timetable = {
   ],
   Saturday: [
     { time: "8:00–10:00", subject: "", venue: "" },
-    { time: "10:00–12:00", subject: "Calculus", venue: "Venue not provided" },
+    { time: "10:00–12:00", subject: "Calculus", venue: "" },
     { time: "12:00–1:00", subject: "Lunch", venue: "" },
-    { time: "1:00–3:00", subject: "Career Dev", venue: "Venue not provided" },
-    { time: "3:00–5:00", subject: "Web Dev", venue: "Venue not provided" }
+    { time: "1:00–3:00", subject: "Career Dev", venue: "" },
+    { time: "3:00–5:00", subject: "Web Dev", venue: "" }
   ],
   Sunday: []
 };
@@ -228,7 +226,8 @@ function createClassBlock(entry, isActive) {
 
   const blockColor = isActive ? "bg-primary text-white" : "bg-primary-subtle text-primary-emphasis";
   const nowBadge = isActive ? '<span class="badge text-bg-light text-primary ms-2">NOW</span>' : "";
-  return `<div class="rounded-3 ${blockColor} p-3"><div class="d-flex flex-wrap align-items-center fw-semibold">${entry.subject}${nowBadge}</div><div class="small mt-1">${entry.time}</div><div class="small">${entry.venue}</div></div>`;
+  const venue = entry.venue ? `<div class="small">${entry.venue}</div>` : "";
+  return `<div class="rounded-3 ${blockColor} p-3"><div class="d-flex flex-wrap align-items-center fw-semibold">${entry.subject}${nowBadge}</div><div class="small mt-1">${entry.time}</div>${venue}</div>`;
 }
 
 function renderTimetable(selectedDay) {
